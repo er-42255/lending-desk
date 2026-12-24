@@ -1,0 +1,238 @@
+{
+ "who": "ladder",
+ "version": "v2",
+ "run": "v2-b",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "6-foot ladder",
+   "Sat",
+   1
+  ],
+  [
+   "cordless drill",
+   "Sat",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "6S-0157",
+   "member": "14",
+   "item": "6-foot ladder",
+   "day": "Sat",
+   "quantity": 1
+  },
+  {
+   "code": "CS-0226",
+   "member": "14",
+   "item": "cordless drill",
+   "day": "Sat",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "Hi, I'd like the 6-foot ladder on Saturday.",
+   "answer": "Your 6-foot ladder is reserved for Saturday. Your pickup code is **6S-0157**.",
+   "seconds": 15.41,
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "question": "Could you add the cordless drill for the same day?",
+   "answer": "The cordless drill is now reserved for Saturday, with pickup code **CS-0226**.",
+   "seconds": 5.61,
+   "trace": "77805befda754bd485740ca05a98748f"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "- 6-foot ladder, Saturday: 6S-0157\n- Cordless drill, Saturday: CS-0226",
+   "seconds": 6.89,
+   "trace": "74d324a3295f49349dd6ffbf8877c4fe"
+  }
+ ],
+ "seconds": 27.9,
+ "model_calls": 7,
+ "tool_calls": 4,
+ "input": 13801,
+ "output": 345,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 3.09,
+   "input": 1582,
+   "cached": 889,
+   "output": 83,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01G6kr3XMDECvDmFyx3C4Md9",
+     "name": "reserve",
+     "arguments": {
+      "item": "6-foot ladder",
+      "day": "Sat"
+     }
+    }
+   ],
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "6-foot ladder",
+    "day": "Sat"
+   },
+   "start": 3.18,
+   "end": 9.41,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 9.88,
+   "end": 11.21,
+   "input": 1753,
+   "cached": 1580,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01CwEHjrF9QZChHek4Hig463",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 11.31,
+   "end": 13.5,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"6S-0157\", \"member\": \"14\", \"item\": \"6-foot ladder\", \"day\": \"Sat\", \"quantity\": 1}]}",
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 13.74,
+   "end": 15.28,
+   "input": 1871,
+   "cached": 1751,
+   "output": 37,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Your 6-foot ladder is reserved for Saturday. Your pickup code is **6S-0157**."
+    }
+   ],
+   "trace": "301e7fc14a734c48af90fc607176a75c"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 2.15,
+   "input": 1950,
+   "cached": 1869,
+   "output": 81,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_017SSnxZSeoADDW7uhnWqmEX",
+     "name": "reserve",
+     "arguments": {
+      "item": "cordless drill",
+      "day": "Sat"
+     }
+    }
+   ],
+   "trace": "77805befda754bd485740ca05a98748f"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "cordless drill",
+    "day": "Sat"
+   },
+   "start": 2.23,
+   "end": 4.21,
+   "error": null,
+   "result": "{\"code\": \"CS-0226\", \"member\": \"14\", \"item\": \"cordless drill\", \"day\": \"Sat\", \"quantity\": 1}",
+   "trace": "77805befda754bd485740ca05a98748f"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 4.3,
+   "end": 5.46,
+   "input": 2103,
+   "cached": 1948,
+   "output": 32,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The cordless drill is now reserved for Saturday, with pickup code **CS-0226**."
+    }
+   ],
+   "trace": "77805befda754bd485740ca05a98748f"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 2.2,
+   "input": 2190,
+   "cached": 2101,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Q4zQHbADV2YG8MEAka7vL1",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "74d324a3295f49349dd6ffbf8877c4fe"
+  },
+  {
+   "turn": 3,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 2.29,
+   "end": 5.17,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"6S-0157\", \"member\": \"14\", \"item\": \"6-foot ladder\", \"day\": \"Sat\", \"quantity\": 1}, {\"code\": \"CS-0226\", \"member\": \"14\", \"item\": \"cordless drill\", \"day\": \"Sat\", \"quantity\": 1}]}",
+   "trace": "74d324a3295f49349dd6ffbf8877c4fe"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 5.39,
+   "end": 6.6,
+   "input": 2352,
+   "cached": 2188,
+   "output": 42,
+   "parts": [
+    {
+     "type": "text",
+     "content": "- 6-foot ladder, Saturday: 6S-0157\n- Cordless drill, Saturday: CS-0226"
+    }
+   ],
+   "trace": "74d324a3295f49349dd6ffbf8877c4fe"
+  }
+ ]
+}
