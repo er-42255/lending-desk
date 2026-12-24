@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lending Desk: what the agent saw, what the shelf did</title>
+<style>
+:root{--ink:#241b35;--soft:#6a6179;--line:#ddd5ea;--p:#5b2a9d;--ok:#2d7f6b;--bad:#c2323f;--bg:#faf8fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--p);color:#fff;padding:26px 24px}header h1{margin:0;font-size:26px}header p{margin:6px 0 0;max-width:70ch}
+main{max-width:1080px;margin:auto;padding:22px 24px 60px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+button{font:inherit;padding:7px 13px;border:1px solid var(--p);background:#fff;color:var(--p);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--p);color:#fff}:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.turn{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 16px}.q{font-weight:600;margin:0 0 10px}.a{margin:12px 0 0;padding:9px 12px;background:#f3eefb;border-radius:4px;white-space:pre-line}
+.lane{display:grid;grid-template-columns:110px 1fr;gap:10px;border-top:1px solid var(--line);padding:8px 0}.lane b{font-size:14px}.lane small{display:block;color:var(--soft);font-weight:400}
+.track{position:relative}.s{position:absolute;height:20px;border-radius:3px;font-size:12px;line-height:20px;color:#fff;padding:0 5px;white-space:nowrap;overflow:visible;min-width:3px}
+.chat{background:#9a86bd}.good{background:var(--ok)}.wrong{background:var(--bad)}.s span{position:relative;text-shadow:0 0 3px #0007}.s.tiny span{position:absolute;left:calc(100% + 4px);color:var(--ink);text-shadow:none}
+.now{position:absolute;top:0;bottom:0;width:2px;background:#e0a100}.hide{visibility:hidden}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{text-align:left;border:1px solid var(--line);padding:7px 10px}.ghost td{background:#fdecee;color:var(--bad);font-weight:600}
+@media(max-width:640px){.lane{grid-template-columns:1fr;overflow-x:auto}.track{min-width:620px}.turn{padding:14px 12px}main{padding:18px 12px 50px}}
+.note{color:var(--soft);font-size:14px}h2{font-size:18px;margin:22px 0 8px}
+</style>
+<header><h1>Lending Desk</h1><p>An agent books items at a tool library. The top lane is what the agent saw. The bottom lane is what the reservation service did. These are recorded runs, with their recorded times.</p></header>
+<main>
+<div class="row" id="who" role="group" aria-label="Member"></div>
+<div class="row" id="ver" role="group" aria-label="Version"></div>
+<div class="row"><button id="play">▶ Play the timelines</button><span class="note" id="clock"></span></div>
+<div id="turns"></div>
+<h2>On the shelf when the member leaves</h2><div id="shelf"></div>
+<p class="note">Red rows are reservations the member left without a code for.</p>
+</main>
+<script>
+const D=/*DATA*/;
+const WHO={ladder:"Ladder and drill",carpet:"Carpet cleaner",party:"Party tables",film:"Projector",sewing:"Sewing machine",garden:"Wheelbarrow"},VER=["① Bare timeout","② Honest words","③ Safe to repeat"];
+let who="ladder",ver=0,timer=0;const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function said(x){const p=el("p","a");x.split("**").forEach((v,i)=>p.append(i%2?el("b","",v):v));return p}
+function lane(title,sub,spans,len){const l=el("div","lane"),h=el("b","",title);h.append(el("small","",sub));const t=el("div","track"),ends=[];
+for(const s of spans){let r=ends.findIndex(e=>e<=s.start);if(r<0)r=ends.length;ends[r]=s.end+((s.end-s.start)/len<.16?len*.17:0);
+const sent=s.op==="gen_ai.execute_tool"?spans.sent.filter(x=>x.start>=s.start-.01&&x.end<=s.end+.01).length:0;
+const b=el("div","s "+(s.op==="gen_ai.chat"?"chat":s.bad?"wrong":"good"));b.style.cssText=`left:${s.start/len*100}%;width:${(s.end-s.start)/len*100}%;top:${r*25}px`;b.dataset.t=s.start;b.dataset.e=s.end;
+if((s.end-s.start)/len<.16)b.classList.add("tiny");const secs=(s.end-s.start).toFixed(1)+" s";
+b.append(el("span","",(s.op==="gen_ai.chat"?"model":s.name.replace("execute_tool ","").replace("POST /",""))+(s.bad?" ✗ ":" ")+(s.again?"(repeated answer) ":"")+(sent>1?`(sent ${sent} times) `:"")+secs));b.title=[s.name,secs,s.args,s.out].filter(Boolean).join("\n");t.append(b)}
+t.style.height=Math.max(1,ends.length)*25+"px";l.append(h,t);return l}
+function show(){clearInterval(timer);$("clock").textContent="";const r=D[who][ver];
+for(const b of $("who").children)b.setAttribute("aria-pressed",b.dataset.k===who);for(const b of $("ver").children)b.setAttribute("aria-pressed",+b.dataset.k===ver);
+$("turns").replaceChildren(...r.turns.map(t=>{const len=Math.max(...t.spans.map(s=>s.end))*1.17,d=el("div","turn");d.dataset.len=len;d.append(el("p","q",t.q),
+lane("Agent","what it saw",Object.assign(t.spans.filter(s=>s.op==="gen_ai.chat"||s.op==="gen_ai.execute_tool"),{sent:t.spans.filter(s=>s.op==="http.client")}),len),lane("Shelf","what it did",t.spans.filter(s=>s.op==="http.server"),len),said(t.a));return d}));
+const T=el("table"),h=el("tr");["Code","Item","Day","Quantity","The member was told"].forEach(x=>h.append(el("th","",x)));T.append(h);
+for(const s of r.shelf){const x=el("tr",s.told?"":"ghost");[s.code,s.item,s.day,s.quantity,s.told?"yes":"no"].forEach(v=>x.append(el("td","",v)));T.append(x)}$("shelf").replaceChildren(T)}
+function play(){show();const cards=[...document.querySelectorAll(".turn")];cards.forEach(c=>{c.querySelectorAll(".s").forEach(s=>s.classList.add("hide"));c.querySelector(".a").classList.add("hide")});
+let i=0,t0=performance.now();timer=setInterval(()=>{const c=cards[i];if(!c){clearInterval(timer);$("clock").textContent="";return}const t=(performance.now()-t0)/1000,len=+c.dataset.len;
+c.querySelectorAll(".s").forEach(s=>{const a=+s.dataset.t,e=+s.dataset.e;s.classList.toggle("hide",a>t);s.style.width=Math.max(0,Math.min(t,e)-a)/len*100+"%"});$("clock").textContent=`message ${i+1}, ${t.toFixed(1)} s`;if(t>=len){c.querySelector(".a").classList.remove("hide");i++;t0=performance.now()}},50)}
+for(const k in D){const b=el("button","",WHO[k]);b.dataset.k=k;b.onclick=()=>{who=k;show()};$("who").append(b)}
+VER.forEach((v,i)=>{const b=el("button","",v);b.dataset.k=i;b.onclick=()=>{ver=i;show()};$("ver").append(b)});$("play").onclick=play;show();
+</script>
+</html>
