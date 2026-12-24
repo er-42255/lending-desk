@@ -1,0 +1,244 @@
+{
+ "who": "sewing",
+ "version": "v1",
+ "run": "smoke",
+ "shelf_right": true,
+ "unreported": 1,
+ "wanted": [
+  [
+   "sewing machine",
+   "Wed",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "SW-0188",
+   "member": "57",
+   "item": "sewing machine",
+   "day": "Wed",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "Is the sewing machine free on Tuesday? Book it if it is.",
+   "answer": "The sewing machine isn't free on Tuesday (0 copies available), so I haven't booked it. Would you like me to check another day?",
+   "seconds": 2.6,
+   "trace": "c833aace6445425e943959e6570bc3d4"
+  },
+  {
+   "question": "Wednesday would work as well. Book that if it's free.",
+   "answer": "The sewing machine is now showing 0 copies free on Wednesday, so the booking probably went through, but the timeout means I didn't get a pickup code. Please confirm with the desk before you rely on it, and I can retry the booking if it didn't go through.",
+   "seconds": 10.96,
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "I can't list your bookings, because my tools only let me check availability, make new reservations, and cancel them. The Wednesday sewing machine booking has no pickup code I can give you, so please confirm it with the desk before you go.",
+   "seconds": 1.1,
+   "trace": "575cd734f9854e4f896e1f7ef0c558ef"
+  }
+ ],
+ "seconds": 14.7,
+ "model_calls": 7,
+ "tool_calls": 4,
+ "input": 13532,
+ "output": 793,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.38,
+   "input": 1503,
+   "cached": 0,
+   "output": 81,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01HeQLR844gTcukrV5X4DqVL",
+     "name": "check_item",
+     "arguments": {
+      "item": "sewing machine",
+      "day": "Tue"
+     }
+    }
+   ],
+   "trace": "c833aace6445425e943959e6570bc3d4"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "sewing machine",
+    "day": "Tue"
+   },
+   "start": 1.4,
+   "end": 1.8,
+   "error": null,
+   "result": "{\"item\": \"sewing machine\", \"day\": \"Tue\", \"copies_free\": 0}",
+   "trace": "c833aace6445425e943959e6570bc3d4"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 1.81,
+   "end": 2.59,
+   "input": 1641,
+   "cached": 1501,
+   "output": 44,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The sewing machine isn't free on Tuesday (0 copies available), so I haven't booked it. Would you like me to check another day?"
+    }
+   ],
+   "trace": "c833aace6445425e943959e6570bc3d4"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.74,
+   "input": 1730,
+   "cached": 1639,
+   "output": 81,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Wvkh6btCGy6pYF7dEBTykF",
+     "name": "check_item",
+     "arguments": {
+      "item": "sewing machine",
+      "day": "Wed"
+     }
+    }
+   ],
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "sewing machine",
+    "day": "Wed"
+   },
+   "start": 0.74,
+   "end": 1.1,
+   "error": null,
+   "result": "{\"item\": \"sewing machine\", \"day\": \"Wed\", \"copies_free\": 1}",
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 1.11,
+   "end": 1.99,
+   "input": 1868,
+   "cached": 1728,
+   "output": 104,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01CYzjPkAgVbwGnr28Ccipx2",
+     "name": "reserve",
+     "arguments": {
+      "item": "sewing machine",
+      "day": "Wed",
+      "quantity": 1
+     }
+    }
+   ],
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "sewing machine",
+    "day": "Wed",
+    "quantity": 1
+   },
+   "start": 1.99,
+   "end": 7.32,
+   "error": "ReadTimeout",
+   "result": "ReadTimeout: timed out",
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 7.34,
+   "end": 8.56,
+   "input": 2018,
+   "cached": 1866,
+   "output": 210,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The booking request timed out, so I don't know yet whether it went through. I'll check Wednesday's availability before retrying, so I don't create a duplicate."
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_012HyK6A1S4gJH8kr8FdVKS5",
+     "name": "check_item",
+     "arguments": {
+      "item": "sewing machine",
+      "day": "Wed"
+     }
+    }
+   ],
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "sewing machine",
+    "day": "Wed"
+   },
+   "start": 8.57,
+   "end": 9.14,
+   "error": null,
+   "result": "{\"item\": \"sewing machine\", \"day\": \"Wed\", \"copies_free\": 0}",
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 9.14,
+   "end": 10.37,
+   "input": 2285,
+   "cached": 2016,
+   "output": 147,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The sewing machine is now showing 0 copies free on Wednesday, so the booking probably went through, but the timeout means I didn't get a pickup code. Please confirm with the desk before you rely on it, and I can retry the booking if it didn't go through."
+    }
+   ],
+   "trace": "a8aea862a0594aab83c9d7d3be18f744"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.1,
+   "input": 2487,
+   "cached": 2283,
+   "output": 126,
+   "parts": [
+    {
+     "type": "text",
+     "content": "I can't list your bookings, because my tools only let me check availability, make new reservations, and cancel them. The Wednesday sewing machine booking has no pickup code I can give you, so please confirm it with the desk before you go."
+    }
+   ],
+   "trace": "575cd734f9854e4f896e1f7ef0c558ef"
+  }
+ ]
+}
