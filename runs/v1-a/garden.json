@@ -1,0 +1,257 @@
+{
+ "who": "garden",
+ "version": "v1",
+ "run": "v1-a",
+ "shelf_right": true,
+ "unreported": 1,
+ "wanted": [
+  [
+   "wheelbarrow",
+   "Sun",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "WS-0166",
+   "member": "63",
+   "item": "wheelbarrow",
+   "day": "Sun",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "The wheelbarrow and a rake for Sunday, please.",
+   "answer": "Your rake is reserved for Sunday (pickup code RS-0219). The wheelbarrow request timed out, and Sunday now shows no free wheelbarrows, so it may have gone through under an unknown code or none are available. Please check with the desk before trying again.",
+   "seconds": 25.4,
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "question": "I found a rake at home, so cancel that one.",
+   "answer": "Your rake reservation (RS-0219) is cancelled. The first cancel attempt timed out, but the retry reported no such reservation, so it had already gone through.",
+   "seconds": 8.76,
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "I can't list your bookings because I have no tool for that. Your rake (RS-0219) is cancelled, and I don't have a pickup code for the wheelbarrow, since that request timed out. The desk staff can check your account for it.",
+   "seconds": 1.49,
+   "trace": "358cfae38df6443fb33e4876ad846204"
+  }
+ ],
+ "seconds": 35.6,
+ "model_calls": 7,
+ "tool_calls": 5,
+ "input": 15971,
+ "output": 1107,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 12.72,
+   "input": 1500,
+   "cached": 815,
+   "output": 253,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015SaLXMDB51yCkjYFSU4L4B",
+     "name": "reserve",
+     "arguments": {
+      "item": "wheelbarrow",
+      "day": "Sun"
+     }
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01UiTFVyZxSHazKiU8BiqtbU",
+     "name": "reserve",
+     "arguments": {
+      "item": "rake",
+      "day": "Sun"
+     }
+    }
+   ],
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "wheelbarrow",
+    "day": "Sun"
+   },
+   "start": 15.43,
+   "end": 21.13,
+   "error": "ReadTimeout",
+   "result": "ReadTimeout: timed out",
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "rake",
+    "day": "Sun"
+   },
+   "start": 21.17,
+   "end": 21.77,
+   "error": null,
+   "result": "{\"code\": \"RS-0219\", \"member\": \"63\", \"item\": \"rake\", \"day\": \"Sun\", \"quantity\": 1}",
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 21.78,
+   "end": 23.15,
+   "input": 1898,
+   "cached": 1498,
+   "output": 177,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01BWibP1v3RPrkJAj5HJf3vN",
+     "name": "check_item",
+     "arguments": {
+      "item": "wheelbarrow",
+      "day": "Sun"
+     }
+    }
+   ],
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "wheelbarrow",
+    "day": "Sun"
+   },
+   "start": 23.16,
+   "end": 23.56,
+   "error": null,
+   "result": "{\"item\": \"wheelbarrow\", \"day\": \"Sun\", \"copies_free\": 0}",
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 23.57,
+   "end": 25.38,
+   "input": 2134,
+   "cached": 1896,
+   "output": 240,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Your rake is reserved for Sunday (pickup code RS-0219). The wheelbarrow request timed out, and Sunday now shows no free wheelbarrows, so it may have gone through under an unknown code or none are available. Please check with the desk before trying again."
+    }
+   ],
+   "trace": "63feadbe5b8b4fc08e707b2749dda44e"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.78,
+   "input": 2416,
+   "cached": 2132,
+   "output": 58,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Ffa3AnMNfzuP2egdY6aKat",
+     "name": "cancel",
+     "arguments": {
+      "code": "RS-0219"
+     }
+    }
+   ],
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "cancel",
+   "args": {
+    "code": "RS-0219"
+   },
+   "start": 0.79,
+   "end": 6.22,
+   "error": "ReadTimeout",
+   "result": "ReadTimeout: timed out",
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 6.23,
+   "end": 7.36,
+   "input": 2520,
+   "cached": 2414,
+   "output": 115,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01F9GfPPMRoVQY2JYxQgZ2cn",
+     "name": "cancel",
+     "arguments": {
+      "code": "RS-0219"
+     }
+    }
+   ],
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "cancel",
+   "args": {
+    "code": "RS-0219"
+   },
+   "start": 7.38,
+   "end": 7.76,
+   "error": null,
+   "result": "{\"error\": \"no reservation with code RS-0219\"}",
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 7.77,
+   "end": 8.74,
+   "input": 2682,
+   "cached": 2518,
+   "output": 84,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Your rake reservation (RS-0219) is cancelled. The first cancel attempt timed out, but the retry reported no such reservation, so it had already gone through."
+    }
+   ],
+   "trace": "14219bcc35e0436b9e8d59e65dcc6b0e"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.48,
+   "input": 2821,
+   "cached": 2680,
+   "output": 180,
+   "parts": [
+    {
+     "type": "text",
+     "content": "I can't list your bookings because I have no tool for that. Your rake (RS-0219) is cancelled, and I don't have a pickup code for the wheelbarrow, since that request timed out. The desk staff can check your account for it."
+    }
+   ],
+   "trace": "358cfae38df6443fb33e4876ad846204"
+  }
+ ]
+}
