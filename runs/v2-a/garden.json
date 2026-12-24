@@ -1,0 +1,276 @@
+{
+ "who": "garden",
+ "version": "v2",
+ "run": "v2-a",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "wheelbarrow",
+   "Sun",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "WS-0166",
+   "member": "63",
+   "item": "wheelbarrow",
+   "day": "Sun",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "The wheelbarrow and a rake for Sunday, please.",
+   "answer": "Both are booked for Sunday: the wheelbarrow (pickup code WS-0166) and the rake (pickup code RS-0219).",
+   "seconds": 10.92,
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "question": "I found a rake at home, so cancel that one.",
+   "answer": "The rake booking (RS-0219) is cancelled; your wheelbarrow for Sunday (WS-0166) is still booked.",
+   "seconds": 9.44,
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "- Wheelbarrow, Sunday, quantity 1: WS-0166",
+   "seconds": 3.34,
+   "trace": "22df0fa90c6147bca9ba551512a7b06c"
+  }
+ ],
+ "seconds": 23.7,
+ "model_calls": 8,
+ "tool_calls": 6,
+ "input": 18177,
+ "output": 591,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 2.12,
+   "input": 1574,
+   "cached": 889,
+   "output": 193,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015MkMjMngVGDN5as8fhxfEu",
+     "name": "reserve",
+     "arguments": {
+      "item": "wheelbarrow",
+      "day": "Sun"
+     }
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01BdU4mTeViBXrxoFZq7c8MX",
+     "name": "reserve",
+     "arguments": {
+      "item": "rake",
+      "day": "Sun"
+     }
+    }
+   ],
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "wheelbarrow",
+    "day": "Sun"
+   },
+   "start": 2.05,
+   "end": 7.38,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "rake",
+    "day": "Sun"
+   },
+   "start": 7.45,
+   "end": 8.09,
+   "error": null,
+   "result": "{\"code\": \"RS-0219\", \"member\": \"63\", \"item\": \"rake\", \"day\": \"Sun\", \"quantity\": 1}",
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 8.11,
+   "end": 9.35,
+   "input": 1954,
+   "cached": 1572,
+   "output": 66,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01PaRQSsPFfhbeTozvVVtwHL",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 9.36,
+   "end": 9.71,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"WS-0166\", \"member\": \"63\", \"item\": \"wheelbarrow\", \"day\": \"Sun\", \"quantity\": 1}, {\"code\": \"RS-0219\", \"member\": \"63\", \"item\": \"rake\", \"day\": \"Sun\", \"quantity\": 1}]}",
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 9.73,
+   "end": 10.9,
+   "input": 2144,
+   "cached": 1952,
+   "output": 47,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Both are booked for Sunday: the wheelbarrow (pickup code WS-0166) and the rake (pickup code RS-0219)."
+    }
+   ],
+   "trace": "69816129de63484a818bc7895c7238fb"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.16,
+   "input": 2233,
+   "cached": 2142,
+   "output": 58,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01BSZEm3XaK9GGnqYweozvgG",
+     "name": "cancel",
+     "arguments": {
+      "code": "RS-0219"
+     }
+    }
+   ],
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "cancel",
+   "args": {
+    "code": "RS-0219"
+   },
+   "start": 1.18,
+   "end": 6.65,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 6.66,
+   "end": 7.68,
+   "input": 2379,
+   "cached": 2231,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Hj2ic18FLc4tJdY15pCej8",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 7.69,
+   "end": 8.07,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"WS-0166\", \"member\": \"63\", \"item\": \"wheelbarrow\", \"day\": \"Sun\", \"quantity\": 1}]}",
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 8.08,
+   "end": 9.41,
+   "input": 2497,
+   "cached": 2377,
+   "output": 45,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The rake booking (RS-0219) is cancelled; your wheelbarrow for Sunday (WS-0166) is still booked."
+    }
+   ],
+   "trace": "72429aede78e419cb2ad5d0c6468e5f9"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.65,
+   "input": 2597,
+   "cached": 2495,
+   "output": 119,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Bk7cZPegiMZEFoaxmcDiti",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "22df0fa90c6147bca9ba551512a7b06c"
+  },
+  {
+   "turn": 3,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 1.69,
+   "end": 2.14,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"WS-0166\", \"member\": \"63\", \"item\": \"wheelbarrow\", \"day\": \"Sun\", \"quantity\": 1}]}",
+   "trace": "22df0fa90c6147bca9ba551512a7b06c"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 2.14,
+   "end": 3.31,
+   "input": 2799,
+   "cached": 2595,
+   "output": 28,
+   "parts": [
+    {
+     "type": "text",
+     "content": "- Wheelbarrow, Sunday, quantity 1: WS-0166"
+    }
+   ],
+   "trace": "22df0fa90c6147bca9ba551512a7b06c"
+  }
+ ]
+}

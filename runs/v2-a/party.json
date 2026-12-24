@@ -1,0 +1,304 @@
+{
+ "who": "party",
+ "version": "v2",
+ "run": "v2-a",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "pressure washer",
+   "Fri",
+   1
+  ],
+  [
+   "folding table",
+   "Fri",
+   2
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "PF-0170",
+   "member": "31",
+   "item": "pressure washer",
+   "day": "Fri",
+   "quantity": 1
+  },
+  {
+   "code": "FF-0260",
+   "member": "31",
+   "item": "folding table",
+   "day": "Fri",
+   "quantity": 2
+  }
+ ],
+ "turns": [
+  {
+   "question": "Pressure washer on Friday, please.",
+   "answer": "Your pressure washer is reserved for Friday. Your pickup code is PF-0170.",
+   "seconds": 10.76,
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "question": "And two folding tables, also Friday.",
+   "answer": "Both are booked for Friday: the pressure washer (pickup code PF-0170) and two folding tables (pickup code FF-0260).",
+   "seconds": 8.44,
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "- Pressure washer, Friday (qty 1), code PF-0170\n- Folding table, Friday (qty 2), code FF-0260",
+   "seconds": 2.02,
+   "trace": "e31848a657d948edb06766f19412ac7c"
+  }
+ ],
+ "seconds": 21.2,
+ "model_calls": 9,
+ "tool_calls": 6,
+ "input": 19101,
+ "output": 552,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.75,
+   "input": 1567,
+   "cached": 0,
+   "output": 81,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01KxpB3jpnRHwg76EEecso11",
+     "name": "reserve",
+     "arguments": {
+      "item": "pressure washer",
+      "day": "Fri"
+     }
+    }
+   ],
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "pressure washer",
+    "day": "Fri"
+   },
+   "start": 1.77,
+   "end": 7.19,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 7.22,
+   "end": 8.1,
+   "input": 1736,
+   "cached": 1565,
+   "output": 56,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01MLSjRVFvVPNsyMwmDnoimF",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 8.11,
+   "end": 8.41,
+   "error": null,
+   "result": "{\"reservations\": []}",
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 8.42,
+   "end": 9.37,
+   "input": 1829,
+   "cached": 1734,
+   "output": 100,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01Y2Gh8pSMYTuyYPmEAKtSeE",
+     "name": "reserve",
+     "arguments": {
+      "item": "pressure washer",
+      "day": "Fri"
+     }
+    }
+   ],
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "pressure washer",
+    "day": "Fri"
+   },
+   "start": 9.36,
+   "end": 9.95,
+   "error": null,
+   "result": "{\"code\": \"PF-0170\", \"member\": \"31\", \"item\": \"pressure washer\", \"day\": \"Fri\", \"quantity\": 1}",
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 9.96,
+   "end": 10.68,
+   "input": 2001,
+   "cached": 1827,
+   "output": 31,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Your pressure washer is reserved for Friday. Your pickup code is PF-0170."
+    }
+   ],
+   "trace": "88d634fbeab64c849c0bb8406bf0084b"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.97,
+   "input": 2071,
+   "cached": 1999,
+   "output": 102,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01H7uN5YsPakrv9Z6ekSx7o7",
+     "name": "reserve",
+     "arguments": {
+      "item": "folding table",
+      "day": "Fri",
+      "quantity": 2
+     }
+    }
+   ],
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "folding table",
+    "day": "Fri",
+    "quantity": 2
+   },
+   "start": 1.0,
+   "end": 6.5,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 6.51,
+   "end": 7.31,
+   "input": 2261,
+   "cached": 2069,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015tv1JHa6xXPgt75eQYgnKG",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 7.31,
+   "end": 7.64,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"PF-0170\", \"member\": \"31\", \"item\": \"pressure washer\", \"day\": \"Fri\", \"quantity\": 1}, {\"code\": \"FF-0260\", \"member\": \"31\", \"item\": \"folding table\", \"day\": \"Fri\", \"quantity\": 2}]}",
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 7.65,
+   "end": 8.43,
+   "input": 2419,
+   "cached": 2259,
+   "output": 46,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Both are booked for Friday: the pressure washer (pickup code PF-0170) and two folding tables (pickup code FF-0260)."
+    }
+   ],
+   "trace": "86448a0dd7fb4112bed9e7ec05963792"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.78,
+   "input": 2520,
+   "cached": 2417,
+   "output": 54,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_019VdEv5vuWxwZfzNRBrQWgX",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "e31848a657d948edb06766f19412ac7c"
+  },
+  {
+   "turn": 3,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 0.78,
+   "end": 1.09,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"PF-0170\", \"member\": \"31\", \"item\": \"pressure washer\", \"day\": \"Fri\", \"quantity\": 1}, {\"code\": \"FF-0260\", \"member\": \"31\", \"item\": \"folding table\", \"day\": \"Fri\", \"quantity\": 2}]}",
+   "trace": "e31848a657d948edb06766f19412ac7c"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 1.12,
+   "end": 1.97,
+   "input": 2697,
+   "cached": 2518,
+   "output": 47,
+   "parts": [
+    {
+     "type": "text",
+     "content": "- Pressure washer, Friday (qty 1), code PF-0170\n- Folding table, Friday (qty 2), code FF-0260"
+    }
+   ],
+   "trace": "e31848a657d948edb06766f19412ac7c"
+  }
+ ]
+}

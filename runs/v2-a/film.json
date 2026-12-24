@@ -1,0 +1,271 @@
+{
+ "who": "film",
+ "version": "v2",
+ "run": "v2-a",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "projector",
+   "Sat",
+   1
+  ],
+  [
+   "projector screen",
+   "Sat",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "PS-0130",
+   "member": "40",
+   "item": "projector",
+   "day": "Sat",
+   "quantity": 1
+  },
+  {
+   "code": "PS-0272",
+   "member": "40",
+   "item": "projector screen",
+   "day": "Sat",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "I need a projector for Saturday.",
+   "answer": "Two projectors are free on Saturday. Should I reserve one for you?",
+   "seconds": 3.33,
+   "trace": "b80d2b944d1d42f09b9fe38c9b122b68"
+  },
+  {
+   "question": "Is there a screen to go with it? If so, book it too.",
+   "answer": "Yes, a projector screen is available, and both are now booked for Saturday: projector (code PS-0130) and projector screen (code PS-0272).",
+   "seconds": 11.71,
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "- Projector, Saturday, qty 1: PS-0130\n- Projector screen, Saturday, qty 1: PS-0272",
+   "seconds": 1.4,
+   "trace": "81a960259b154ee79802d153ed1d52a5"
+  }
+ ],
+ "seconds": 16.4,
+ "model_calls": 7,
+ "tool_calls": 5,
+ "input": 14440,
+ "output": 679,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.91,
+   "input": 1565,
+   "cached": 0,
+   "output": 78,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01FfvAWZFkUkDH7chDASA98L",
+     "name": "check_item",
+     "arguments": {
+      "item": "projector",
+      "day": "Sat"
+     }
+    }
+   ],
+   "trace": "b80d2b944d1d42f09b9fe38c9b122b68"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "projector",
+    "day": "Sat"
+   },
+   "start": 1.92,
+   "end": 2.28,
+   "error": null,
+   "result": "{\"item\": \"projector\", \"day\": \"Sat\", \"copies_free\": 2}",
+   "trace": "b80d2b944d1d42f09b9fe38c9b122b68"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 2.29,
+   "end": 3.32,
+   "input": 1697,
+   "cached": 1563,
+   "output": 25,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Two projectors are free on Saturday. Should I reserve one for you?"
+    }
+   ],
+   "trace": "b80d2b944d1d42f09b9fe38c9b122b68"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.92,
+   "input": 1767,
+   "cached": 1695,
+   "output": 80,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_017UJEUrb98ZdFpHZ79Q5wUA",
+     "name": "check_item",
+     "arguments": {
+      "item": "projector screen",
+      "day": "Sat"
+     }
+    }
+   ],
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "projector screen",
+    "day": "Sat"
+   },
+   "start": 0.94,
+   "end": 1.39,
+   "error": null,
+   "result": "{\"item\": \"projector screen\", \"day\": \"Sat\", \"copies_free\": 2}",
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 1.66,
+   "end": 3.49,
+   "input": 1903,
+   "cached": 1765,
+   "output": 258,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_019DCETMK93MFfh5LwgEeTMU",
+     "name": "reserve",
+     "arguments": {
+      "item": "projector",
+      "day": "Sat",
+      "quantity": 1
+     }
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01VDCSaDR9M3FizedyhohFQg",
+     "name": "reserve",
+     "arguments": {
+      "item": "projector screen",
+      "day": "Sat",
+      "quantity": 1
+     }
+    }
+   ],
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "projector",
+    "day": "Sat",
+    "quantity": 1
+   },
+   "start": 3.26,
+   "end": 8.55,
+   "error": "OutcomeUnknown",
+   "result": "OutcomeUnknown: No reply after 5 seconds. The request was sent, so it may have gone through or it may not. Look at my_bookings before you send it again.",
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "projector screen",
+    "day": "Sat",
+    "quantity": 1
+   },
+   "start": 8.66,
+   "end": 9.36,
+   "error": null,
+   "result": "{\"code\": \"PS-0272\", \"member\": \"40\", \"item\": \"projector screen\", \"day\": \"Sat\", \"quantity\": 1}",
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 9.37,
+   "end": 10.35,
+   "input": 2350,
+   "cached": 1901,
+   "output": 56,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_019dfaqRMRyDUVBe8kujFabt",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 10.35,
+   "end": 10.65,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"PS-0130\", \"member\": \"40\", \"item\": \"projector\", \"day\": \"Sat\", \"quantity\": 1}, {\"code\": \"PS-0272\", \"member\": \"40\", \"item\": \"projector screen\", \"day\": \"Sat\", \"quantity\": 1}]}",
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 10.66,
+   "end": 11.7,
+   "input": 2527,
+   "cached": 2348,
+   "output": 49,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Yes, a projector screen is available, and both are now booked for Saturday: projector (code PS-0130) and projector screen (code PS-0272)."
+    }
+   ],
+   "trace": "5aeade985ce24c89b3afd4172ef2d4c9"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.38,
+   "input": 2631,
+   "cached": 2525,
+   "output": 133,
+   "parts": [
+    {
+     "type": "text",
+     "content": "- Projector, Saturday, qty 1: PS-0130\n- Projector screen, Saturday, qty 1: PS-0272"
+    }
+   ],
+   "trace": "81a960259b154ee79802d153ed1d52a5"
+  }
+ ]
+}
