@@ -1,0 +1,292 @@
+{
+ "who": "carpet",
+ "version": "v3",
+ "run": "v3-a",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "carpet cleaner",
+   "Mon",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "CM-0289",
+   "member": "22",
+   "item": "carpet cleaner",
+   "day": "Mon",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "Can I have the carpet cleaner on Sunday?",
+   "answer": "Yes, I've reserved the carpet cleaner for you on Sunday. Your pickup code is CS-0111.",
+   "seconds": 9.21,
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "question": "Sorry, my plans moved. Make it Monday instead of Sunday.",
+   "answer": "I've cancelled the Sunday booking and reserved the carpet cleaner for Monday. Your new pickup code is CM-0289.",
+   "seconds": 12.79,
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "- Carpet cleaner, Monday, pickup code CM-0289",
+   "seconds": 3.84,
+   "trace": "ffef4701e54f4ad7aba8479acf8f0df7"
+  }
+ ],
+ "seconds": 25.8,
+ "model_calls": 8,
+ "tool_calls": 6,
+ "input": 17546,
+ "output": 686,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 4.65,
+   "input": 1577,
+   "cached": 0,
+   "output": 83,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_011dJNzHhxJVzEncHSdsKkU9",
+     "name": "check_item",
+     "arguments": {
+      "item": "carpet cleaner",
+      "day": "Sun"
+     }
+    }
+   ],
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "carpet cleaner",
+    "day": "Sun"
+   },
+   "start": 4.75,
+   "end": 5.97,
+   "error": null,
+   "result": "{\"item\": \"carpet cleaner\", \"day\": \"Sun\", \"copies_free\": 2}",
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 5.99,
+   "end": 7.03,
+   "input": 1719,
+   "cached": 1575,
+   "output": 106,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_019SjBZUFd655UGFnXQ5EKkC",
+     "name": "reserve",
+     "arguments": {
+      "item": "carpet cleaner",
+      "day": "Sun",
+      "quantity": 1
+     }
+    }
+   ],
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "carpet cleaner",
+    "day": "Sun",
+    "quantity": 1
+   },
+   "start": 7.44,
+   "end": 8.2,
+   "error": null,
+   "result": "{\"code\": \"CS-0111\", \"member\": \"22\", \"item\": \"carpet cleaner\", \"day\": \"Sun\", \"quantity\": 1}",
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 8.21,
+   "end": 9.03,
+   "input": 1899,
+   "cached": 1717,
+   "output": 40,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Yes, I've reserved the carpet cleaner for you on Sunday. Your pickup code is CS-0111."
+    }
+   ],
+   "trace": "4ce7455b72c74d3eabe1a4be25623045"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.66,
+   "input": 1991,
+   "cached": 1897,
+   "output": 245,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01ULthjMCVJTrdZnUrexdcKn",
+     "name": "cancel",
+     "arguments": {
+      "code": "CS-0111"
+     }
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_01W8MQ5qpeW4djMz5xvynV7U",
+     "name": "check_item",
+     "arguments": {
+      "item": "carpet cleaner",
+      "day": "Mon"
+     }
+    }
+   ],
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "cancel",
+   "args": {
+    "code": "CS-0111"
+   },
+   "start": 1.97,
+   "end": 2.79,
+   "error": null,
+   "result": "{\"cancelled\": \"CS-0111\"}",
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "check_item",
+   "args": {
+    "item": "carpet cleaner",
+    "day": "Mon"
+   },
+   "start": 3.02,
+   "end": 3.56,
+   "error": null,
+   "result": "{\"item\": \"carpet cleaner\", \"day\": \"Mon\", \"copies_free\": 2}",
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 3.57,
+   "end": 4.65,
+   "input": 2375,
+   "cached": 1989,
+   "output": 106,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01D3Z8K5vqHKYTMrqmYcZFFz",
+     "name": "reserve",
+     "arguments": {
+      "item": "carpet cleaner",
+      "day": "Mon",
+      "quantity": 1
+     }
+    }
+   ],
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "carpet cleaner",
+    "day": "Mon",
+    "quantity": 1
+   },
+   "start": 4.74,
+   "end": 11.63,
+   "error": null,
+   "result": "{\"code\": \"CM-0289\", \"member\": \"22\", \"item\": \"carpet cleaner\", \"day\": \"Mon\", \"quantity\": 1}",
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 11.66,
+   "end": 12.78,
+   "input": 2555,
+   "cached": 2373,
+   "output": 46,
+   "parts": [
+    {
+     "type": "text",
+     "content": "I've cancelled the Sunday booking and reserved the carpet cleaner for Monday. Your new pickup code is CM-0289."
+    }
+   ],
+   "trace": "ce8248cb0ede4a9393f371de46847104"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 1.07,
+   "input": 2656,
+   "cached": 2553,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015qjDr959zvq2vCY8fRJxkG",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "ffef4701e54f4ad7aba8479acf8f0df7"
+  },
+  {
+   "turn": 3,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 1.09,
+   "end": 2.5,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"CM-0289\", \"member\": \"22\", \"item\": \"carpet cleaner\", \"day\": \"Mon\", \"quantity\": 1}]}",
+   "trace": "ffef4701e54f4ad7aba8479acf8f0df7"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 2.51,
+   "end": 3.34,
+   "input": 2774,
+   "cached": 2654,
+   "output": 25,
+   "parts": [
+    {
+     "type": "text",
+     "content": "- Carpet cleaner, Monday, pickup code CM-0289"
+    }
+   ],
+   "trace": "ffef4701e54f4ad7aba8479acf8f0df7"
+  }
+ ]
+}

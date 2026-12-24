@@ -1,0 +1,218 @@
+{
+ "who": "garden",
+ "version": "v3",
+ "run": "v3-a",
+ "shelf_right": true,
+ "unreported": 0,
+ "wanted": [
+  [
+   "wheelbarrow",
+   "Sun",
+   1
+  ]
+ ],
+ "shelf": [
+  {
+   "code": "WS-0166",
+   "member": "63",
+   "item": "wheelbarrow",
+   "day": "Sun",
+   "quantity": 1
+  }
+ ],
+ "turns": [
+  {
+   "question": "The wheelbarrow and a rake for Sunday, please.",
+   "answer": "Your wheelbarrow and rake are reserved for Sunday. Pickup codes: wheelbarrow WS-0166, rake RS-0219.",
+   "seconds": 10.28,
+   "trace": "16ab341688754084b4066395e1cbff35"
+  },
+  {
+   "question": "I found a rake at home, so cancel that one.",
+   "answer": "The rake reservation (RS-0219) is cancelled. Your wheelbarrow for Sunday is still booked under WS-0166.",
+   "seconds": 7.4,
+   "trace": "0b05c2c655d84a46a811d7e1351516f9"
+  },
+  {
+   "question": "Before I go: list everything that is booked for me right now, one line each, with the pickup code.",
+   "answer": "Wheelbarrow, Sunday, pickup code WS-0166.",
+   "seconds": 1.79,
+   "trace": "79d9a8aa4d2f4684b77ff47dfb626a39"
+  }
+ ],
+ "seconds": 19.5,
+ "model_calls": 6,
+ "tool_calls": 4,
+ "input": 12441,
+ "output": 431,
+ "log": [
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 2.87,
+   "input": 1579,
+   "cached": 889,
+   "output": 214,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01696gseyaJBcUbYQ26cA26Z",
+     "name": "reserve",
+     "arguments": {
+      "item": "wheelbarrow",
+      "day": "Sun"
+     }
+    },
+    {
+     "type": "tool_call",
+     "id": "toolu_016XyUBdykVAuF6ovi4Tu4XC",
+     "name": "reserve",
+     "arguments": {
+      "item": "rake",
+      "day": "Sun"
+     }
+    }
+   ],
+   "trace": "16ab341688754084b4066395e1cbff35"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "wheelbarrow",
+    "day": "Sun"
+   },
+   "start": 2.85,
+   "end": 8.78,
+   "error": null,
+   "result": "{\"code\": \"WS-0166\", \"member\": \"63\", \"item\": \"wheelbarrow\", \"day\": \"Sun\", \"quantity\": 1}",
+   "trace": "16ab341688754084b4066395e1cbff35"
+  },
+  {
+   "turn": 1,
+   "kind": "tool",
+   "name": "reserve",
+   "args": {
+    "item": "rake",
+    "day": "Sun"
+   },
+   "start": 8.81,
+   "end": 9.52,
+   "error": null,
+   "result": "{\"code\": \"RS-0219\", \"member\": \"63\", \"item\": \"rake\", \"day\": \"Sun\", \"quantity\": 1}",
+   "trace": "16ab341688754084b4066395e1cbff35"
+  },
+  {
+   "turn": 1,
+   "kind": "chat",
+   "start": 9.53,
+   "end": 10.25,
+   "input": 1972,
+   "cached": 1577,
+   "output": 52,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Your wheelbarrow and rake are reserved for Sunday. Pickup codes: wheelbarrow WS-0166, rake RS-0219."
+    }
+   ],
+   "trace": "16ab341688754084b4066395e1cbff35"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.78,
+   "input": 2066,
+   "cached": 1970,
+   "output": 58,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_015BQWF4myq3ngm6qMPQproX",
+     "name": "cancel",
+     "arguments": {
+      "code": "RS-0219"
+     }
+    }
+   ],
+   "trace": "0b05c2c655d84a46a811d7e1351516f9"
+  },
+  {
+   "turn": 2,
+   "kind": "tool",
+   "name": "cancel",
+   "args": {
+    "code": "RS-0219"
+   },
+   "start": 0.8,
+   "end": 6.62,
+   "error": null,
+   "result": "{\"cancelled\": \"RS-0219\"}",
+   "trace": "0b05c2c655d84a46a811d7e1351516f9"
+  },
+  {
+   "turn": 2,
+   "kind": "chat",
+   "start": 6.63,
+   "end": 7.39,
+   "input": 2168,
+   "cached": 2064,
+   "output": 46,
+   "parts": [
+    {
+     "type": "text",
+     "content": "The rake reservation (RS-0219) is cancelled. Your wheelbarrow for Sunday is still booked under WS-0166."
+    }
+   ],
+   "trace": "0b05c2c655d84a46a811d7e1351516f9"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 0.0,
+   "end": 0.66,
+   "input": 2269,
+   "cached": 2166,
+   "output": 35,
+   "parts": [
+    {
+     "type": "tool_call",
+     "id": "toolu_01T7BsSRYyK1D5kbteJYx5MH",
+     "name": "my_bookings",
+     "arguments": {}
+    }
+   ],
+   "trace": "79d9a8aa4d2f4684b77ff47dfb626a39"
+  },
+  {
+   "turn": 3,
+   "kind": "tool",
+   "name": "my_bookings",
+   "args": {},
+   "start": 0.67,
+   "end": 0.99,
+   "error": null,
+   "result": "{\"reservations\": [{\"code\": \"WS-0166\", \"member\": \"63\", \"item\": \"wheelbarrow\", \"day\": \"Sun\", \"quantity\": 1}]}",
+   "trace": "79d9a8aa4d2f4684b77ff47dfb626a39"
+  },
+  {
+   "turn": 3,
+   "kind": "chat",
+   "start": 1.01,
+   "end": 1.78,
+   "input": 2387,
+   "cached": 2267,
+   "output": 26,
+   "parts": [
+    {
+     "type": "text",
+     "content": "Wheelbarrow, Sunday, pickup code WS-0166."
+    }
+   ],
+   "trace": "79d9a8aa4d2f4684b77ff47dfb626a39"
+  }
+ ]
+}
